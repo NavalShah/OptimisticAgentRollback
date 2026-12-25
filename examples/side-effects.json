@@ -1,0 +1,607 @@
+{
+  "heads": {
+    "museums": 1,
+    "museum_research": 1,
+    "sightseeing": 1,
+    "hotels": 2,
+    "hotel_research": 2,
+    "lodging": 2,
+    "itinerary": 2
+  },
+  "artifacts": [
+    {
+      "name": "hotels",
+      "version": 1,
+      "value": {
+        "budget": 150,
+        "offers": [
+          {
+            "hotel": "Harbor",
+            "price": 110
+          },
+          {
+            "hotel": "Garden",
+            "price": 135
+          }
+        ]
+      },
+      "producer": null
+    },
+    {
+      "name": "museums",
+      "version": 1,
+      "value": {
+        "hours": "10:00–17:00",
+        "museum": "City Museum"
+      },
+      "producer": null
+    },
+    {
+      "name": "hotel_research",
+      "version": 1,
+      "value": {
+        "budget": 150,
+        "offers": [
+          {
+            "hotel": "Harbor",
+            "price": 110,
+            "text": "Nightly rate"
+          },
+          {
+            "hotel": "Garden",
+            "price": 135,
+            "text": "Nightly rate"
+          }
+        ],
+        "text": "Compared nightly rates."
+      },
+      "producer": 1
+    },
+    {
+      "name": "museum_research",
+      "version": 1,
+      "value": {
+        "hours": "10:00–17:00",
+        "museum": "City Museum",
+        "text": "Visit City Museum during 10:00–17:00."
+      },
+      "producer": 2
+    },
+    {
+      "name": "lodging",
+      "version": 1,
+      "value": {
+        "hotel": "Harbor",
+        "price": 110,
+        "text": "Stay at Harbor for $110."
+      },
+      "producer": 3
+    },
+    {
+      "name": "sightseeing",
+      "version": 1,
+      "value": {
+        "hours": "10:00–17:00",
+        "museum": "City Museum",
+        "text": "Visit City Museum during 10:00–17:00."
+      },
+      "producer": 4
+    },
+    {
+      "name": "itinerary",
+      "version": 1,
+      "value": {
+        "hotel": "Harbor",
+        "hours": "10:00–17:00",
+        "museum": "City Museum",
+        "price": 110,
+        "text": "Stay at Harbor for $110. Visit City Museum during 10:00–17:00."
+      },
+      "producer": 5
+    },
+    {
+      "name": "hotels",
+      "version": 2,
+      "value": {
+        "budget": 150,
+        "offers": [
+          {
+            "hotel": "Harbor",
+            "price": 190
+          },
+          {
+            "hotel": "Garden",
+            "price": 135
+          }
+        ]
+      },
+      "producer": null
+    },
+    {
+      "name": "hotel_research",
+      "version": 2,
+      "value": {
+        "budget": 150,
+        "offers": [
+          {
+            "hotel": "Harbor",
+            "price": 190,
+            "text": "Nightly rate"
+          },
+          {
+            "hotel": "Garden",
+            "price": 135,
+            "text": "Nightly rate"
+          }
+        ],
+        "text": "Compared nightly rates."
+      },
+      "producer": 6
+    },
+    {
+      "name": "lodging",
+      "version": 2,
+      "value": {
+        "hotel": "Garden",
+        "price": 135,
+        "text": "Stay at Garden for $135."
+      },
+      "producer": 7
+    },
+    {
+      "name": "itinerary",
+      "version": 2,
+      "value": {
+        "hotel": "Garden",
+        "hours": "10:00–17:00",
+        "museum": "City Museum",
+        "price": 135,
+        "text": "Stay at Garden for $135. Visit City Museum during 10:00–17:00."
+      },
+      "producer": 8
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "action": "hotel_research",
+      "role": "Researcher",
+      "inputs": {
+        "hotels": 1
+      },
+      "output": 1,
+      "status": "invalidated",
+      "started": "2026-12-24T23:28:00.440819+00:00",
+      "finished": "2026-12-24T23:28:00.448139+00:00",
+      "seconds": 0.007358685999975023,
+      "calls": [
+        {
+          "raw": "{\"budget\": 150, \"offers\": [{\"hotel\": \"Harbor\", \"price\": 110, \"text\": \"Nightly rate\"}, {\"hotel\": \"Garden\", \"price\": 135, \"text\": \"Nightly rate\"}], \"text\": \"Compared nightly rates.\"}"
+        }
+      ],
+      "reason": "hotels@1 replaced",
+      "supersedes": null,
+      "model": "mock"
+    },
+    {
+      "id": 2,
+      "action": "museum_research",
+      "role": "Researcher",
+      "inputs": {
+        "museums": 1
+      },
+      "output": 1,
+      "status": "complete",
+      "started": "2026-12-24T23:28:00.444275+00:00",
+      "finished": "2026-12-24T23:28:00.449898+00:00",
+      "seconds": 0.0056771789999743305,
+      "calls": [
+        {
+          "raw": "{\"hours\": \"10:00\\u201317:00\", \"museum\": \"City Museum\", \"text\": \"Visit City Museum during 10:00\\u201317:00.\"}"
+        }
+      ],
+      "reason": null,
+      "supersedes": null,
+      "model": "mock"
+    },
+    {
+      "id": 3,
+      "action": "lodging",
+      "role": "Planner",
+      "inputs": {
+        "hotel_research": 1
+      },
+      "output": 1,
+      "status": "invalidated",
+      "started": "2026-12-24T23:28:00.451597+00:00",
+      "finished": "2026-12-24T23:28:00.455054+00:00",
+      "seconds": 0.0034934990000010657,
+      "calls": [
+        {
+          "raw": "{\"hotel\": \"Harbor\", \"price\": 110, \"text\": \"Stay at Harbor for $110.\"}"
+        }
+      ],
+      "reason": "hotels@1 replaced",
+      "supersedes": null,
+      "model": "mock"
+    },
+    {
+      "id": 4,
+      "action": "sightseeing",
+      "role": "Planner",
+      "inputs": {
+        "museum_research": 1
+      },
+      "output": 1,
+      "status": "complete",
+      "started": "2026-12-24T23:28:00.453303+00:00",
+      "finished": "2026-12-24T23:28:00.456818+00:00",
+      "seconds": 0.003552393999996184,
+      "calls": [
+        {
+          "raw": "{\"hours\": \"10:00\\u201317:00\", \"museum\": \"City Museum\", \"text\": \"Visit City Museum during 10:00\\u201317:00.\"}"
+        }
+      ],
+      "reason": null,
+      "supersedes": null,
+      "model": "mock"
+    },
+    {
+      "id": 5,
+      "action": "itinerary",
+      "role": "Writer",
+      "inputs": {
+        "lodging": 1,
+        "sightseeing": 1
+      },
+      "output": 1,
+      "status": "invalidated",
+      "started": "2026-12-24T23:28:00.458333+00:00",
+      "finished": "2026-12-24T23:28:00.460137+00:00",
+      "seconds": 0.0018418920000158323,
+      "calls": [
+        {
+          "raw": "{\"hotel\": \"Harbor\", \"price\": 110, \"hours\": \"10:00\\u201317:00\", \"museum\": \"City Museum\", \"text\": \"Stay at Harbor for $110. Visit City Museum during 10:00\\u201317:00.\"}"
+        }
+      ],
+      "reason": "hotels@1 replaced",
+      "supersedes": null,
+      "model": "mock"
+    },
+    {
+      "id": 6,
+      "action": "hotel_research",
+      "role": "Researcher",
+      "inputs": {
+        "hotels": 2
+      },
+      "output": 2,
+      "status": "complete",
+      "started": "2026-12-24T23:28:00.473485+00:00",
+      "finished": "2026-12-24T23:28:00.477358+00:00",
+      "seconds": 0.003913493000027302,
+      "calls": [
+        {
+          "raw": "{\"budget\": 150, \"offers\": [{\"hotel\": \"Harbor\", \"price\": 190, \"text\": \"Nightly rate\"}, {\"hotel\": \"Garden\", \"price\": 135, \"text\": \"Nightly rate\"}], \"text\": \"Compared nightly rates.\"}"
+        }
+      ],
+      "reason": null,
+      "supersedes": 1,
+      "model": "mock"
+    },
+    {
+      "id": 7,
+      "action": "lodging",
+      "role": "Planner",
+      "inputs": {
+        "hotel_research": 2
+      },
+      "output": 2,
+      "status": "complete",
+      "started": "2026-12-24T23:28:00.479008+00:00",
+      "finished": "2026-12-24T23:28:00.481017+00:00",
+      "seconds": 0.0021066850000011073,
+      "calls": [
+        {
+          "raw": "{\"hotel\": \"Garden\", \"price\": 135, \"text\": \"Stay at Garden for $135.\"}"
+        }
+      ],
+      "reason": null,
+      "supersedes": 3,
+      "model": "mock"
+    },
+    {
+      "id": 8,
+      "action": "itinerary",
+      "role": "Writer",
+      "inputs": {
+        "lodging": 2,
+        "sightseeing": 1
+      },
+      "output": 2,
+      "status": "complete",
+      "started": "2026-12-24T23:28:00.482842+00:00",
+      "finished": "2026-12-24T23:28:00.485187+00:00",
+      "seconds": 0.0024047900000141453,
+      "calls": [
+        {
+          "raw": "{\"hotel\": \"Garden\", \"price\": 135, \"hours\": \"10:00\\u201317:00\", \"museum\": \"City Museum\", \"text\": \"Stay at Garden for $135. Visit City Museum during 10:00\\u201317:00.\"}"
+        }
+      ],
+      "reason": null,
+      "supersedes": 5,
+      "model": "mock"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-24T23:28:00.437446+00:00",
+      "message": "source hotels@1 {'budget': 150, 'offers': [{'hotel': 'Harbor', 'price': 110}, {'hotel': 'Garden', 'price': 135}]}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.439203+00:00",
+      "message": "source museums@1 {'museum': 'City Museum', 'hours': '10:00–17:00'}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.440945+00:00",
+      "message": "start #1 Researcher/hotel_research <- {'hotels': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.442628+00:00",
+      "message": "read {\"args\":{\"city\":\"Paris\"},\"state\":{\"hotels\":1},\"tool\":\"read_hotels\",\"version\":1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.444383+00:00",
+      "message": "start #2 Researcher/museum_research <- {'museums': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.446077+00:00",
+      "message": "read {\"args\":{\"city\":\"Paris\"},\"state\":{\"museums\":1},\"tool\":\"read_museums\",\"version\":1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.448123+00:00",
+      "message": "complete #1 hotel_research@1 {'text': 'Compared nightly rates.', 'budget': 150, 'offers': [{'text': 'Nightly rate', 'hotel': 'Harbor', 'price': 110}, {'text': 'Nightly rate', 'hotel': 'Garden', 'price': 135}]}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.449882+00:00",
+      "message": "complete #2 museum_research@1 {'text': 'Visit City Museum during 10:00–17:00.', 'museum': 'City Museum', 'hours': '10:00–17:00'}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.451707+00:00",
+      "message": "start #3 Planner/lodging <- {'hotel_research': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.453400+00:00",
+      "message": "start #4 Planner/sightseeing <- {'museum_research': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.455040+00:00",
+      "message": "complete #3 lodging@1 {'text': 'Stay at Harbor for $110.', 'hotel': 'Harbor', 'price': 110}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.456802+00:00",
+      "message": "complete #4 sightseeing@1 {'text': 'Visit City Museum during 10:00–17:00.', 'museum': 'City Museum', 'hours': '10:00–17:00'}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.458430+00:00",
+      "message": "start #5 Writer/itinerary <- {'lodging': 1, 'sightseeing': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.460121+00:00",
+      "message": "complete #5 itinerary@1 {'text': 'Stay at Harbor for $110. Visit City Museum during 10:00–17:00.', 'museum': 'City Museum', 'hours': '10:00–17:00', 'hotel': 'Harbor', 'price': 110}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.461880+00:00",
+      "message": "prepare send_itinerary draft itinerary@1 corrects=None"
+    },
+    {
+      "time": "2026-12-24T23:28:00.463399+00:00",
+      "message": "prepare send_itinerary trip itinerary@1 corrects=None"
+    },
+    {
+      "time": "2026-12-24T23:28:00.464993+00:00",
+      "message": "commit send_itinerary trip itinerary@1"
+    },
+    {
+      "time": "2026-12-24T23:28:00.466517+00:00",
+      "message": "deduplicated trip"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468267+00:00",
+      "message": "source hotels@2 {'budget': 150, 'offers': [{'hotel': 'Harbor', 'price': 190}, {'hotel': 'Garden', 'price': 135}]}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468343+00:00",
+      "message": "invalidate hotel_research@1 because hotels@1 replaced"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468374+00:00",
+      "message": "invalidate lodging@1 because hotels@1 replaced"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468395+00:00",
+      "message": "invalidate itinerary@1 because hotels@1 replaced"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468455+00:00",
+      "message": "invalidate pending draft because hotels@1 replaced"
+    },
+    {
+      "time": "2026-12-24T23:28:00.468481+00:00",
+      "message": "correction required for trip because hotels@1 replaced"
+    },
+    {
+      "time": "2026-12-24T23:28:00.470002+00:00",
+      "message": "preserved action outputs {'museum_research': 1, 'sightseeing': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.471549+00:00",
+      "message": "reject stale delivery draft"
+    },
+    {
+      "time": "2026-12-24T23:28:00.473586+00:00",
+      "message": "start #6 Researcher/hotel_research <- {'hotels': 2}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.475555+00:00",
+      "message": "read {\"args\":{\"city\":\"Paris\"},\"state\":{\"hotels\":2},\"tool\":\"read_hotels\",\"version\":1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.477342+00:00",
+      "message": "complete #6 hotel_research@2 {'text': 'Compared nightly rates.', 'budget': 150, 'offers': [{'text': 'Nightly rate', 'hotel': 'Harbor', 'price': 190}, {'text': 'Nightly rate', 'hotel': 'Garden', 'price': 135}]}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.479110+00:00",
+      "message": "start #7 Planner/lodging <- {'hotel_research': 2}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.481003+00:00",
+      "message": "complete #7 lodging@2 {'text': 'Stay at Garden for $135.', 'hotel': 'Garden', 'price': 135}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.482940+00:00",
+      "message": "start #8 Writer/itinerary <- {'lodging': 2, 'sightseeing': 1}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.485154+00:00",
+      "message": "complete #8 itinerary@2 {'text': 'Stay at Garden for $135. Visit City Museum during 10:00–17:00.', 'museum': 'City Museum', 'hours': '10:00–17:00', 'hotel': 'Garden', 'price': 135}"
+    },
+    {
+      "time": "2026-12-24T23:28:00.488036+00:00",
+      "message": "prepare send_itinerary revision itinerary@2 corrects=trip"
+    },
+    {
+      "time": "2026-12-24T23:28:00.490219+00:00",
+      "message": "commit send_itinerary revision itinerary@2"
+    }
+  ],
+  "tools": [
+    {
+      "attempt": 1,
+      "cache_key": {
+        "args": {
+          "city": "Paris"
+        },
+        "state": {
+          "hotels": 1
+        },
+        "tool": "read_hotels",
+        "version": 1
+      },
+      "response": {
+        "hotels": {
+          "budget": 150,
+          "offers": [
+            {
+              "hotel": "Harbor",
+              "price": 110
+            },
+            {
+              "hotel": "Garden",
+              "price": 135
+            }
+          ]
+        }
+      },
+      "hit": 0
+    },
+    {
+      "attempt": 2,
+      "cache_key": {
+        "args": {
+          "city": "Paris"
+        },
+        "state": {
+          "museums": 1
+        },
+        "tool": "read_museums",
+        "version": 1
+      },
+      "response": {
+        "museums": {
+          "hours": "10:00–17:00",
+          "museum": "City Museum"
+        }
+      },
+      "hit": 0
+    },
+    {
+      "attempt": 6,
+      "cache_key": {
+        "args": {
+          "city": "Paris"
+        },
+        "state": {
+          "hotels": 2
+        },
+        "tool": "read_hotels",
+        "version": 1
+      },
+      "response": {
+        "hotels": {
+          "budget": 150,
+          "offers": [
+            {
+              "hotel": "Harbor",
+              "price": 190
+            },
+            {
+              "hotel": "Garden",
+              "price": 135
+            }
+          ]
+        }
+      },
+      "hit": 0
+    }
+  ],
+  "outbox": [
+    {
+      "key": "draft",
+      "version": 1,
+      "status": "invalid",
+      "corrects": null,
+      "prepared": "2026-12-24T23:28:00.461778+00:00",
+      "committed": null
+    },
+    {
+      "key": "trip",
+      "version": 1,
+      "status": "committed",
+      "corrects": null,
+      "prepared": "2026-12-24T23:28:00.463293+00:00",
+      "committed": "2026-12-24T23:28:00.464829+00:00"
+    },
+    {
+      "key": "revision",
+      "version": 2,
+      "status": "committed",
+      "corrects": "trip",
+      "prepared": "2026-12-24T23:28:00.487933+00:00",
+      "committed": "2026-12-24T23:28:00.490120+00:00"
+    }
+  ],
+  "corrections": [
+    {
+      "key": "trip",
+      "reason": "hotels@1 replaced"
+    }
+  ],
+  "summary": {
+    "scenario": "side-effects",
+    "model": "mock",
+    "actions": 8,
+    "calls": 8,
+    "reused_artifacts": {
+      "museum_research": 1,
+      "sightseeing": 1
+    },
+    "tool_hits": 0,
+    "rejected": 0,
+    "tokens": null,
+    "seconds": 0.051031,
+    "hotel": "Garden",
+    "price": 135,
+    "latest": true
+  }
+}
